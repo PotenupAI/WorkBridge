@@ -1,0 +1,537 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>외고반장 기술 스택</title>
+  <style>
+    :root {
+      --nav: #071c3a;
+      --ink: #0c1f3f;
+      --muted: #637089;
+      --blue: #2563eb;
+      --green: #22a455;
+      --purple: #705cf6;
+      --orange: #d97706;
+      --cyan: #0e9fc0;
+      --panel: #ffffff;
+      --line: #e2e8f0;
+      --bg: #f6f9ff;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at 72% 24%, rgba(37, 99, 235, 0.12), transparent 26%),
+        radial-gradient(circle at 14% 88%, rgba(14, 159, 192, 0.1), transparent 24%),
+        linear-gradient(180deg, #ffffff 0%, var(--bg) 100%);
+      color: var(--ink);
+      font-family: "Pretendard", "Segoe UI", "Apple SD Gothic Neo", "Malgun Gothic", Arial, sans-serif;
+    }
+
+    .page {
+      width: min(100vw, 1600px);
+      min-height: 900px;
+      margin: 0 auto;
+      padding-bottom: 38px;
+    }
+
+    .nav {
+      height: 74px;
+      background: linear-gradient(90deg, #061936, #08234b);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 52px;
+      box-shadow: 0 14px 35px rgba(7, 28, 58, 0.18);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-size: 20px;
+      font-weight: 900;
+      letter-spacing: 0;
+    }
+
+    .brand-mark {
+      width: 36px;
+      height: 36px;
+      border-radius: 9px;
+      background: linear-gradient(135deg, #60a5fa, #1d4ed8);
+      display: grid;
+      place-items: center;
+      font-weight: 950;
+      font-size: 22px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 36px;
+      font-size: 15px;
+      font-weight: 800;
+      color: #cbd5e1;
+    }
+
+    .nav-links span:nth-child(4) {
+      color: #60a5fa;
+      position: relative;
+    }
+
+    .nav-links span:nth-child(4)::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -26px;
+      height: 3px;
+      border-radius: 10px;
+      background: #3b82f6;
+    }
+
+    .hero {
+      max-width: 1320px;
+      margin: 38px auto 18px;
+      padding: 0 18px;
+    }
+
+    h1 {
+      margin: 0 0 14px;
+      font-size: 50px;
+      line-height: 1.05;
+      letter-spacing: 0;
+      font-weight: 950;
+    }
+
+    .subtitle {
+      margin: 0 0 22px;
+      color: var(--muted);
+      font-size: 16px;
+      font-weight: 700;
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 9px 14px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.86);
+      box-shadow: 0 9px 24px rgba(15, 23, 42, 0.07);
+      color: #25334d;
+      font-size: 12px;
+      font-weight: 850;
+    }
+
+    .grid {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 0 18px;
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 18px;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.9);
+      border: 1px solid rgba(226, 232, 240, 0.95);
+      border-radius: 12px;
+      box-shadow: 0 16px 35px rgba(15, 23, 42, 0.08);
+      padding: 18px;
+      overflow: hidden;
+    }
+
+    .span-4 { grid-column: span 4; }
+    .span-5 { grid-column: span 5; }
+    .span-6 { grid-column: span 6; }
+    .span-7 { grid-column: span 7; }
+    .span-12 { grid-column: span 12; }
+
+    .card-title {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 0 0 14px;
+      font-size: 17px;
+      font-weight: 950;
+    }
+
+    .card-title .ico {
+      width: 28px;
+      height: 28px;
+      border-radius: 9px;
+      display: grid;
+      place-items: center;
+      color: #fff;
+      font-size: 15px;
+      font-weight: 900;
+    }
+
+    .blue { background: var(--blue); }
+    .green { background: var(--green); }
+    .purple { background: var(--purple); }
+    .orange { background: var(--orange); }
+    .cyan { background: var(--cyan); }
+
+    .stack-list {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .stack-item {
+      min-height: 40px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 9px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #fff;
+      color: #1f2f4a;
+      font-size: 12.5px;
+      font-weight: 850;
+      line-height: 1.18;
+      white-space: normal;
+      word-break: keep-all;
+    }
+
+    .stack-item .logo {
+      width: 23px;
+      height: 23px;
+      border-radius: 7px;
+      display: grid;
+      place-items: center;
+      flex: 0 0 auto;
+      font-size: 10px;
+      color: #fff;
+      font-weight: 950;
+    }
+
+    .tag-py { background: #3776ab; }
+    .tag-api { background: #009688; }
+    .tag-db { background: #336791; }
+    .tag-ai { background: #6d5dfc; }
+    .tag-fe { background: #0ea5e9; }
+    .tag-ci { background: #24292f; }
+    .tag-test { background: #16a34a; }
+    .tag-doc { background: #64748b; }
+
+    .experience {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 14px;
+      align-items: center;
+      padding-top: 4px;
+    }
+
+    .ring {
+      display: grid;
+      justify-items: center;
+      gap: 10px;
+    }
+
+    .ring svg {
+      width: 76px;
+      height: 76px;
+    }
+
+    .ring-label {
+      font-size: 12.5px;
+      font-weight: 900;
+      color: #25334d;
+    }
+
+    .timeline {
+      display: grid;
+      gap: 13px;
+      padding-left: 4px;
+    }
+
+    .timeline-item {
+      display: grid;
+      grid-template-columns: 34px 1fr;
+      gap: 11px;
+      align-items: start;
+    }
+
+    .timeline-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: #2563eb;
+      color: #fff;
+      font-size: 15px;
+      font-weight: 900;
+    }
+
+    .timeline-title {
+      margin: 0 0 5px;
+      font-size: 13.5px;
+      font-weight: 950;
+    }
+
+    .timeline-text {
+      margin: 0;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.42;
+      font-weight: 700;
+    }
+
+    .summary {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+    }
+
+    .summary-item {
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: #f8fafc;
+      border: 1px solid var(--line);
+    }
+
+    .summary-title {
+      margin: 0 0 7px;
+      color: #1d4ed8;
+      font-size: 12.5px;
+      font-weight: 950;
+    }
+
+    .summary-text {
+      margin: 0;
+      color: #41516a;
+      font-size: 11.5px;
+      line-height: 1.42;
+      font-weight: 700;
+    }
+
+    @media (max-width: 1100px) {
+      .page { min-height: auto; }
+      .grid { grid-template-columns: 1fr; }
+      .span-4, .span-5, .span-6, .span-7, .span-12 { grid-column: 1; }
+      .stack-list, .experience, .summary { grid-template-columns: repeat(2, 1fr); }
+      .nav-links { display: none; }
+      h1 { font-size: 44px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <nav class="nav" aria-label="portfolio style navigation">
+      <div class="brand"><div class="brand-mark">W</div>외고반장 WorkBridge</div>
+      <div class="nav-links">
+        <span>Overview</span>
+        <span>Architecture</span>
+        <span>Agent</span>
+        <span>Tech Stack</span>
+        <span>Evidence</span>
+      </div>
+    </nav>
+
+    <section class="hero">
+      <h1>기술 스택</h1>
+      <p class="subtitle">현재 코드베이스 기준으로 외국인 고용 운영 OS, RAG, Agent Runtime, 승인/Evidence 흐름에 쓰인 기술을 정리했습니다.</p>
+      <div class="chips">
+        <span class="chip">🧩 Frontend</span>
+        <span class="chip">⚙️ Backend</span>
+        <span class="chip">🤖 AI Agent / RAG</span>
+        <span class="chip">🗄️ Database</span>
+        <span class="chip">🧪 Test / CI</span>
+        <span class="chip">📚 Docs / Eval</span>
+      </div>
+    </section>
+
+    <section class="grid">
+      <article class="card span-4">
+        <h2 class="card-title"><span class="ico blue">FE</span>Frontend</h2>
+        <div class="stack-list">
+          <div class="stack-item"><span class="logo tag-fe">N</span>Next.js 16</div>
+          <div class="stack-item"><span class="logo tag-fe">R</span>React 18</div>
+          <div class="stack-item"><span class="logo tag-fe">TS</span>TypeScript</div>
+          <div class="stack-item"><span class="logo tag-fe">TW</span>Tailwind CSS</div>
+          <div class="stack-item"><span class="logo tag-fe">LC</span>lucide-react</div>
+          <div class="stack-item"><span class="logo tag-fe">CSS</span>CSS Module</div>
+        </div>
+      </article>
+
+      <article class="card span-4">
+        <h2 class="card-title"><span class="ico green">BE</span>Backend</h2>
+        <div class="stack-list">
+          <div class="stack-item"><span class="logo tag-py">PY</span>Python 3.12</div>
+          <div class="stack-item"><span class="logo tag-api">API</span>FastAPI</div>
+          <div class="stack-item"><span class="logo tag-api">UV</span>Uvicorn</div>
+          <div class="stack-item"><span class="logo tag-py">PD</span>Pydantic v2</div>
+          <div class="stack-item"><span class="logo tag-db">SA</span>SQLAlchemy</div>
+          <div class="stack-item"><span class="logo tag-db">AL</span>Alembic</div>
+        </div>
+      </article>
+
+      <article class="card span-4">
+        <h2 class="card-title"><span class="ico purple">AI</span>AI Agent / RAG</h2>
+        <div class="stack-list">
+          <div class="stack-item"><span class="logo tag-ai">LC</span>LangChain v1</div>
+          <div class="stack-item"><span class="logo tag-ai">LG</span>LangGraph</div>
+          <div class="stack-item"><span class="logo tag-ai">OA</span>OpenAI</div>
+          <div class="stack-item"><span class="logo tag-ai">CH</span>ChromaDB</div>
+          <div class="stack-item"><span class="logo tag-ai">EM</span>Embeddings</div>
+          <div class="stack-item"><span class="logo tag-ai">HITL</span>Approval</div>
+        </div>
+      </article>
+
+      <article class="card span-4">
+        <h2 class="card-title"><span class="ico orange">DB</span>Database / Persistence</h2>
+        <div class="stack-list">
+          <div class="stack-item"><span class="logo tag-db">SQL</span>SQLite</div>
+          <div class="stack-item"><span class="logo tag-db">PG</span>psycopg</div>
+          <div class="stack-item"><span class="logo tag-db">CK</span>Checkpoint DB</div>
+          <div class="stack-item"><span class="logo tag-db">EV</span>evidence_logs</div>
+          <div class="stack-item"><span class="logo tag-db">AP</span>approvals</div>
+          <div class="stack-item"><span class="logo tag-db">OUT</span>outbox</div>
+        </div>
+      </article>
+
+      <article class="card span-4">
+        <h2 class="card-title"><span class="ico cyan">CI</span>DevOps / Quality</h2>
+        <div class="stack-list">
+          <div class="stack-item"><span class="logo tag-ci">GH</span>Actions</div>
+          <div class="stack-item"><span class="logo tag-test">PT</span>Pytest</div>
+          <div class="stack-item"><span class="logo tag-test">AS</span>AST check</div>
+          <div class="stack-item"><span class="logo tag-test">TC</span>Typecheck</div>
+          <div class="stack-item"><span class="logo tag-ci">NPM</span>npm ci/build</div>
+          <div class="stack-item"><span class="logo tag-doc">UV</span>uv lock/sync</div>
+        </div>
+      </article>
+
+      <article class="card span-4">
+        <h2 class="card-title"><span class="ico blue">EV</span>Docs / Evaluation</h2>
+        <div class="stack-list">
+          <div class="stack-item"><span class="logo tag-doc">MD</span>Arch Docs</div>
+          <div class="stack-item"><span class="logo tag-doc">JSON</span>Eval data</div>
+          <div class="stack-item"><span class="logo tag-doc">CSV</span>Seed data</div>
+          <div class="stack-item"><span class="logo tag-doc">RAG</span>Retrieval eval</div>
+          <div class="stack-item"><span class="logo tag-doc">LOG</span>Evidence schema</div>
+          <div class="stack-item"><span class="logo tag-doc">RUN</span>Runbooks</div>
+        </div>
+      </article>
+
+      <article class="card span-6">
+        <h2 class="card-title"><span class="ico blue">%</span>숙련도 & 활용 강도</h2>
+        <div class="experience">
+          <div class="ring">
+            <svg viewBox="0 0 100 100">
+              <circle cx="50" cy="50" r="38" fill="none" stroke="#e5e7eb" stroke-width="10"></circle>
+              <circle cx="50" cy="50" r="38" fill="none" stroke="#2563eb" stroke-width="10" stroke-linecap="round" stroke-dasharray="215 239" transform="rotate(-90 50 50)"></circle>
+              <text x="50" y="56" text-anchor="middle" font-size="18" font-weight="900" fill="#0c1f3f">90%</text>
+            </svg>
+            <div class="ring-label">FastAPI</div>
+          </div>
+          <div class="ring">
+            <svg viewBox="0 0 100 100">
+              <circle cx="50" cy="50" r="38" fill="none" stroke="#e5e7eb" stroke-width="10"></circle>
+              <circle cx="50" cy="50" r="38" fill="none" stroke="#2563eb" stroke-width="10" stroke-linecap="round" stroke-dasharray="203 239" transform="rotate(-90 50 50)"></circle>
+              <text x="50" y="56" text-anchor="middle" font-size="18" font-weight="900" fill="#0c1f3f">85%</text>
+            </svg>
+            <div class="ring-label">Next.js</div>
+          </div>
+          <div class="ring">
+            <svg viewBox="0 0 100 100">
+              <circle cx="50" cy="50" r="38" fill="none" stroke="#e5e7eb" stroke-width="10"></circle>
+              <circle cx="50" cy="50" r="38" fill="none" stroke="#705cf6" stroke-width="10" stroke-linecap="round" stroke-dasharray="203 239" transform="rotate(-90 50 50)"></circle>
+              <text x="50" y="56" text-anchor="middle" font-size="18" font-weight="900" fill="#0c1f3f">85%</text>
+            </svg>
+            <div class="ring-label">LangChain</div>
+          </div>
+          <div class="ring">
+            <svg viewBox="0 0 100 100">
+              <circle cx="50" cy="50" r="38" fill="none" stroke="#e5e7eb" stroke-width="10"></circle>
+              <circle cx="50" cy="50" r="38" fill="none" stroke="#0e9fc0" stroke-width="10" stroke-linecap="round" stroke-dasharray="191 239" transform="rotate(-90 50 50)"></circle>
+              <text x="50" y="56" text-anchor="middle" font-size="18" font-weight="900" fill="#0c1f3f">80%</text>
+            </svg>
+            <div class="ring-label">Chroma</div>
+          </div>
+          <div class="ring">
+            <svg viewBox="0 0 100 100">
+              <circle cx="50" cy="50" r="38" fill="none" stroke="#e5e7eb" stroke-width="10"></circle>
+              <circle cx="50" cy="50" r="38" fill="none" stroke="#22a455" stroke-width="10" stroke-linecap="round" stroke-dasharray="179 239" transform="rotate(-90 50 50)"></circle>
+              <text x="50" y="56" text-anchor="middle" font-size="18" font-weight="900" fill="#0c1f3f">75%</text>
+            </svg>
+            <div class="ring-label">CI / Eval</div>
+          </div>
+        </div>
+      </article>
+
+      <article class="card span-6">
+        <h2 class="card-title"><span class="ico purple">★</span>주요 사용 경험</h2>
+        <div class="timeline">
+          <div class="timeline-item">
+            <div class="timeline-icon">🤖</div>
+            <div>
+              <h3 class="timeline-title">LangChain v1 Agent Runtime</h3>
+              <p class="timeline-text">create_agent, structured response, middleware, HITL approval, checkpoint를 연결했습니다.</p>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-icon">🔍</div>
+            <div>
+              <h3 class="timeline-title">공식 문서 RAG와 Evidence Log</h3>
+              <p class="timeline-text">Chroma collection, retrieval filter, source metadata로 감사 추적성을 확보했습니다.</p>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-icon">🛡️</div>
+            <div>
+              <h3 class="timeline-title">승인 중심 운영 안전장치</h3>
+              <p class="timeline-text">발송, 전문가 전달, 상태 완료는 approvals, outbox, runtime snapshot으로 분리했습니다.</p>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-icon">🧪</div>
+            <div>
+              <h3 class="timeline-title">테스트와 CI 품질 게이트</h3>
+              <p class="timeline-text">backend pytest, frontend typecheck/build, eval JSONL 검증, Actions를 사용합니다.</p>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="card span-12">
+        <h2 class="card-title"><span class="ico orange">OS</span>외고반장 코드베이스 스택 요약</h2>
+        <div class="summary">
+          <div class="summary-item">
+            <p class="summary-title">Product Layer</p>
+            <p class="summary-text">Next.js 관리자 화면, Daily Briefing, Agent Chat, 승인 대기와 Evidence 조회 UI를 구성합니다.</p>
+          </div>
+          <div class="summary-item">
+            <p class="summary-title">Runtime Layer</p>
+            <p class="summary-text">FastAPI 서버 안에서 Agent Runtime, DB service, RAG, Approval, Evidence Log가 함께 동작합니다.</p>
+          </div>
+          <div class="summary-item">
+            <p class="summary-title">AI/RAG Layer</p>
+            <p class="summary-text">LangChain v1, OpenAI, ChromaDB, LangGraph checkpoint로 공식 근거 검색과 structured response를 처리합니다.</p>
+          </div>
+          <div class="summary-item">
+            <p class="summary-title">Safety Layer</p>
+            <p class="summary-text">PII redaction, forbidden-term guardrail, approval_required, Evidence Log 저장 금지 규칙으로 운영 리스크를 줄입니다.</p>
+          </div>
+        </div>
+      </article>
+    </section>
+  </main>
+</body>
+</html>

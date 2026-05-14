@@ -16,7 +16,7 @@ export const company = {
 // docs: employment_contract/labor_contract→"근", passport_copy→"여", alien_registration→"외", work_permit→"건" (SUBMITTED만)
 // docExtra: MISSING 건수
 
-export const workers = [
+const allWorkers = [
   // --- 베트남 (삼성전자 부산공장, company_id: 550e8400-...0001) ---
   {
     id: "650e8400-e29b-41d4-a716-446655440001",
@@ -539,6 +539,12 @@ export const workers = [
     docs: ["여", "외", "근", "건"],
   },
 ];
+
+const visibleWorkerNationalityCodes = new Set(["VN", "ID"]);
+
+export const workers = allWorkers.filter((worker) =>
+  visibleWorkerNationalityCodes.has(worker.nationalityCode),
+);
 
 export const riskCases = [
   {

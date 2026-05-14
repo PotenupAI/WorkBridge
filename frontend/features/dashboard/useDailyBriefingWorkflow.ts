@@ -7,7 +7,6 @@ import {
   createExternalDeliveryJob,
   dispatchExternalDeliveryJob,
   downloadHandoffExportPdf,
-  fetchCompanyList,
   getCitationChunk,
   getCitationSourceDocument,
   getCitationValidation,
@@ -18,6 +17,8 @@ import {
   requestRevision,
   runDailyBriefing,
 } from "../../lib/api";
+import { resolveDailyBriefingCompanyId } from "../../lib/dailyBriefingContext";
+import { defaultOperatorContext, getOperatorContext } from "../../lib/operatorContext";
 import type {
   ApprovalActionResult,
   CitationChunkView,
@@ -36,7 +37,13 @@ export function todayInputValue() {
 }
 
 export function useDailyBriefingWorkflow(initialCompanyId = "") {
-  const [companyId, setCompanyId] = useState(initialCompanyId);
+  const [companyId, setCompanyId] = useState(() =>
+    resolveDailyBriefingCompanyId({
+      fallbackCompanyId: defaultOperatorContext.companyId,
+      initialCompanyId,
+      operatorCompanyId: getOperatorContext().companyId,
+    }),
+  );
   const [date, setDate] = useState(todayInputValue);
   const [briefing, setBriefing] = useState<DailyBriefingResult | null>(null);
   const [preview, setPreview] = useState<HandoffPreview | null>(null);
@@ -50,11 +57,19 @@ export function useDailyBriefingWorkflow(initialCompanyId = "") {
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
-    if (companyId) return;
-    fetchCompanyList().then((list) => {
-      if (list.length > 0) setCompanyId(list[0].id);
-    });
-  }, [companyId]);
+    function syncOperatorCompany() {
+      setCompanyId(
+        resolveDailyBriefingCompanyId({
+          fallbackCompanyId: defaultOperatorContext.companyId,
+          initialCompanyId,
+          operatorCompanyId: getOperatorContext().companyId,
+        }),
+      );
+    }
+
+    window.addEventListener("workbridge-operator-context-change", syncOperatorCompany);
+    return () => window.removeEventListener("workbridge-operator-context-change", syncOperatorCompany);
+  }, [initialCompanyId]);
 
   const refreshBriefing = useCallback(() => runDailyBriefing(companyId, date), [companyId, date]);
 

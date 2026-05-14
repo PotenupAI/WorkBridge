@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>외고반장 RAG AI Agent 아키텍처</title>
+  <style>
+    :root {
+      --ink: #081d3f;
+      --blue: #1559bd;
+      --blue2: #eef6ff;
+      --green: #248d45;
+      --green2: #effbf3;
+      --cyan: #087fae;
+      --cyan2: #ecfaff;
+      --orange: #bf7208;
+      --orange2: #fff7e8;
+      --purple: #6248bc;
+      --purple2: #f6f2ff;
+      --line: #0f2e63;
+      --muted: #53627a;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      background:
+        radial-gradient(circle at 50% 0%, rgba(21, 89, 189, 0.09), transparent 30%),
+        linear-gradient(180deg, #ffffff 0%, #f6faff 100%);
+      color: var(--ink);
+      font-family: "Pretendard", "Segoe UI", "Apple SD Gothic Neo", "Malgun Gothic", Arial, sans-serif;
+    }
+
+    .frame {
+      width: min(100vw, 1600px);
+      aspect-ratio: 16 / 9;
+      padding: 18px;
+    }
+
+    svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+      filter: drop-shadow(0 18px 40px rgba(21, 55, 100, 0.1));
+    }
+
+    text {
+      font-family: "Pretendard", "Segoe UI", "Apple SD Gothic Neo", "Malgun Gothic", Arial, sans-serif;
+      letter-spacing: 0;
+    }
+
+    .title {
+      font-size: 50px;
+      font-weight: 900;
+      fill: var(--ink);
+    }
+
+    .zone-title {
+      font-size: 22px;
+      font-weight: 900;
+    }
+
+    .box-title {
+      font-size: 16px;
+      font-weight: 900;
+      fill: var(--ink);
+    }
+
+    .box-small {
+      font-size: 12px;
+      font-weight: 800;
+      fill: var(--ink);
+    }
+
+    .note {
+      font-size: 11.5px;
+      font-weight: 700;
+      fill: var(--muted);
+    }
+
+    .tiny {
+      font-size: 10px;
+      font-weight: 700;
+      fill: var(--muted);
+    }
+
+    .bullet {
+      font-size: 10.5px;
+      font-weight: 750;
+      fill: #34435c;
+    }
+
+    .icon {
+      font-size: 25px;
+    }
+
+    .arrow {
+      fill: none;
+      stroke: var(--line);
+      stroke-width: 3;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      marker-end: url(#arrowHead);
+    }
+
+    .arrow-soft {
+      fill: none;
+      stroke: #5f49b9;
+      stroke-width: 2.2;
+      stroke-linecap: round;
+      stroke-dasharray: 8 7;
+      marker-end: url(#purpleArrow);
+    }
+
+    .panel {
+      fill: rgba(255, 255, 255, 0.94);
+      stroke-width: 2;
+      rx: 14;
+    }
+
+    .card {
+      fill: #fff;
+      stroke: rgba(21, 89, 189, 0.55);
+      stroke-width: 1.6;
+      rx: 10;
+    }
+
+    .caption-box {
+      fill: #fff;
+      stroke: rgba(83, 98, 122, 0.35);
+      stroke-width: 1.4;
+      stroke-dasharray: 7 6;
+      rx: 10;
+    }
+  </style>
+</head>
+<body>
+  <main class="frame">
+    <svg viewBox="0 0 1600 900" role="img" aria-labelledby="diagram-title diagram-desc">
+      <title id="diagram-title">외고반장 RAG AI Agent 아키텍처</title>
+      <desc id="diagram-desc">사용자 인터페이스, 에이전트 오케스트레이션, 검색, 문서 인덱싱, LLM 생성, 도구 연동, 출력 운영 영역을 보여주는 WorkBridge RAG AI Agent 아키텍처 다이어그램</desc>
+
+      <defs>
+        <linearGradient id="agentHead" x1="0" x2="0" y1="0" y2="1">
+          <stop offset="0%" stop-color="#1f67cb"></stop>
+          <stop offset="100%" stop-color="#154ca8"></stop>
+        </linearGradient>
+        <marker id="arrowHead" markerWidth="11" markerHeight="11" refX="9" refY="5.5" orient="auto">
+          <path d="M0,0 L11,5.5 L0,11 Z" fill="#0f2e63"></path>
+        </marker>
+        <marker id="purpleArrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+          <path d="M0,0 L10,5 L0,10 Z" fill="#5f49b9"></path>
+        </marker>
+      </defs>
+
+      <rect x="0" y="0" width="1600" height="900" fill="transparent"></rect>
+      <text x="800" y="72" text-anchor="middle" class="title">외고반장 RAG AI Agent 아키텍처</text>
+
+      <!-- Arrows are intentionally behind panels so labels never get covered. -->
+      <path class="arrow" d="M 224 221 L 260 221"></path>
+      <path class="arrow" d="M 430 220 L 500 220"></path>
+      <path class="arrow" d="M 1020 255 L 1080 255"></path>
+      <path class="arrow" d="M 1230 264 L 1250 264"></path>
+      <path class="arrow" d="M 1370 264 L 1390 264"></path>
+      <path class="arrow" d="M 1020 345 C 1060 365 1080 415 1110 500"></path>
+      <path class="arrow" d="M 1000 600 C 1040 610 1075 610 1110 610"></path>
+      <path class="arrow" d="M 760 455 L 760 520"></path>
+      <path class="arrow" d="M 555 604 C 500 600 465 580 420 540"></path>
+      <path class="arrow" d="M 500 370 L 420 470"></path>
+      <path class="arrow-soft" d="M 445 785 C 650 725 765 715 778 690"></path>
+      <path class="arrow-soft" d="M 835 780 C 1005 765 1082 705 1140 645"></path>
+      <path class="arrow-soft" d="M 1310 405 C 1310 350 1310 330 1310 300"></path>
+      <path class="arrow-soft" d="M 420 560 C 455 540 475 535 430 520"></path>
+
+      <!-- 1. UI -->
+      <rect x="55" y="120" width="375" height="170" class="panel" fill="#ffffff" stroke="#1559bd"></rect>
+      <text x="242" y="158" text-anchor="middle" class="zone-title" fill="#1559bd">1) 사용자 인터페이스 영역</text>
+      <rect x="82" y="182" width="142" height="55" class="card"></rect>
+      <text x="153" y="207" text-anchor="middle" class="icon">👤</text>
+      <text x="153" y="229" text-anchor="middle" class="box-small">사용자 / 관리자</text>
+      <rect x="260" y="182" width="142" height="55" class="card"></rect>
+      <text x="331" y="207" text-anchor="middle" class="icon">🌐</text>
+      <text x="331" y="229" text-anchor="middle" class="box-small">Frontend UI</text>
+      <text x="85" y="262" class="bullet">• 대시보드 / Agent Chat / 승인 / Evidence 조회</text>
+      <text x="85" y="278" class="bullet">• FastAPI /api/v1로 요청 전달</text>
+
+      <!-- 2. Agent -->
+      <rect x="500" y="120" width="520" height="335" class="panel" fill="#f8fbff" stroke="#1559bd"></rect>
+      <rect x="500" y="120" width="520" height="58" rx="14" fill="url(#agentHead)"></rect>
+      <text x="760" y="157" text-anchor="middle" class="zone-title" fill="#ffffff">2) AI 에이전트 / 오케스트레이션 영역</text>
+      <rect x="522" y="195" width="476" height="237" class="card"></rect>
+      <text x="760" y="235" text-anchor="middle" class="zone-title" fill="#081d3f">🤖 WorkBridge Agent Orchestrator</text>
+      <text x="760" y="258" text-anchor="middle" class="tiny">/agent/chat RAG-first + /agent/run LangChain v1</text>
+
+      <rect x="548" y="275" width="130" height="52" class="card"></rect>
+      <text x="613" y="298" text-anchor="middle" class="icon">🔎</text>
+      <text x="613" y="319" text-anchor="middle" class="box-small">질의 해석</text>
+
+      <rect x="696" y="275" width="130" height="52" class="card"></rect>
+      <text x="761" y="298" text-anchor="middle" class="icon">🎯</text>
+      <text x="761" y="319" text-anchor="middle" class="box-small">의도 분류</text>
+
+      <rect x="844" y="275" width="130" height="52" class="card"></rect>
+      <text x="909" y="298" text-anchor="middle" class="icon">🛠️</text>
+      <text x="909" y="319" text-anchor="middle" class="box-small">Tool 선택</text>
+
+      <rect x="548" y="341" width="130" height="52" class="card"></rect>
+      <text x="613" y="364" text-anchor="middle" class="icon">📄</text>
+      <text x="613" y="385" text-anchor="middle" class="box-small">structured output</text>
+
+      <rect x="696" y="341" width="130" height="52" class="card"></rect>
+      <text x="761" y="364" text-anchor="middle" class="icon">🛡️</text>
+      <text x="761" y="385" text-anchor="middle" class="box-small">Safety / PII</text>
+
+      <rect x="844" y="341" width="130" height="52" class="card"></rect>
+      <text x="909" y="364" text-anchor="middle" class="icon">🧾</text>
+      <text x="909" y="385" text-anchor="middle" class="box-small">Evidence 후보</text>
+
+      <text x="540" y="416" class="bullet">• Response: final_response, risk_flags, approval, handoff</text>
+      <text x="540" y="431" class="bullet">• Context: tool/model 관찰, checkpoint/state snapshot 연결</text>
+
+      <!-- 3. Retrieval -->
+      <rect x="1080" y="120" width="465" height="210" class="panel" fill="#effbf3" stroke="#248d45"></rect>
+      <text x="1312" y="158" text-anchor="middle" class="zone-title" fill="#167a33">3) 검색(Retrieval) 영역</text>
+      <rect x="1110" y="228" width="120" height="72" class="card"></rect>
+      <text x="1170" y="258" text-anchor="middle" class="icon">🔍</text>
+      <text x="1170" y="285" text-anchor="middle" class="box-small">Retriever</text>
+      <rect x="1250" y="228" width="120" height="72" class="card"></rect>
+      <text x="1310" y="258" text-anchor="middle" class="icon">🟢</text>
+      <text x="1310" y="280" text-anchor="middle" class="box-small">Chroma</text>
+      <text x="1310" y="298" text-anchor="middle" class="box-small">Vector DB</text>
+      <rect x="1390" y="228" width="120" height="72" class="card"></rect>
+      <text x="1450" y="258" text-anchor="middle" class="icon">📊</text>
+      <text x="1450" y="280" text-anchor="middle" class="box-small">Filter /</text>
+      <text x="1450" y="298" text-anchor="middle" class="box-small">Re-rank</text>
+      <text x="1107" y="322" class="bullet">• workforce_official / workforce_templates</text>
+      <text x="1107" y="338" class="bullet">• D/F, case 문서는 runtime grounding 제외</text>
+      <rect x="1345" y="184" width="165" height="36" fill="#fff" stroke="#248d45" stroke-width="1.5" stroke-dasharray="6 5" rx="9"></rect>
+      <text x="1427" y="207" text-anchor="middle" class="box-small" fill="#245733">관련 문서 Top-K 검색</text>
+
+      <!-- 5. LLM -->
+      <rect x="1100" y="405" width="445" height="260" class="panel" fill="#ecfaff" stroke="#087fae"></rect>
+      <text x="1327" y="443" text-anchor="middle" class="zone-title" fill="#087fae">5) 생성(LLM) 영역</text>
+      <rect x="1130" y="480" width="205" height="48" class="card"></rect>
+      <text x="1158" y="510" text-anchor="middle" class="icon">❔</text>
+      <text x="1240" y="510" text-anchor="middle" class="box-title">사용자 질문</text>
+      <rect x="1130" y="540" width="205" height="48" class="card"></rect>
+      <text x="1158" y="570" text-anchor="middle" class="icon">📚</text>
+      <text x="1240" y="570" text-anchor="middle" class="box-title">RAG 컨텍스트</text>
+      <rect x="1130" y="600" width="205" height="48" class="card"></rect>
+      <text x="1158" y="630" text-anchor="middle" class="icon">📋</text>
+      <text x="1240" y="630" text-anchor="middle" class="box-title">DB/Rule 결과</text>
+      <rect x="1370" y="492" width="145" height="118" class="card" stroke="#087fae"></rect>
+      <text x="1442" y="532" text-anchor="middle" class="icon">🧠</text>
+      <text x="1442" y="566" text-anchor="middle" class="box-title">LLM</text>
+      <text x="1442" y="589" text-anchor="middle" class="box-small">요약 / 초안</text>
+      <text x="1442" y="608" text-anchor="middle" class="box-small">설명 생성</text>
+      <text x="1130" y="652" class="bullet">• 법률/비자 가능 여부 확정 금지</text>
+      <text x="1130" y="668" class="bullet">• 발송/제출/전달은 approval_required=true</text>
+
+      <!-- 6. Tools -->
+      <rect x="555" y="520" width="445" height="185" class="panel" fill="#fff7e8" stroke="#bf7208"></rect>
+      <text x="778" y="558" text-anchor="middle" class="zone-title" fill="#9c5a04">6) 툴 / 시스템 연동 영역</text>
+      <rect x="585" y="582" width="385" height="82" class="card" stroke="#bf7208"></rect>
+      <text x="778" y="610" text-anchor="middle" class="box-title" fill="#9c5a04">Tool Registry / Service DB</text>
+      <text x="648" y="643" text-anchor="middle" class="box-small">SAFE_READ</text>
+      <text x="735" y="643" text-anchor="middle" class="box-small">Rule</text>
+      <text x="824" y="643" text-anchor="middle" class="box-small">SAFE_DRAFT</text>
+      <text x="925" y="643" text-anchor="middle" class="box-small">APPROVAL</text>
+      <text x="590" y="681" class="bullet">• SQLite DB: workers, candidates, documents, approvals</text>
+      <text x="590" y="697" class="bullet">• 발송/전달/완료 처리는 승인 대기만 생성</text>
+
+      <!-- 4. Pipeline -->
+      <rect x="55" y="720" width="780" height="140" class="panel" fill="#f5f9ff" stroke="#1559bd"></rect>
+      <text x="445" y="755" text-anchor="middle" class="zone-title" fill="#1559bd">4) 문서 적재 / 인덱싱 영역</text>
+      <rect x="80" y="775" width="730" height="55" class="card"></rect>
+      <text x="150" y="800" text-anchor="middle" class="icon">📑</text>
+      <text x="150" y="822" text-anchor="middle" class="box-small">공식 문서</text>
+      <text x="294" y="800" text-anchor="middle" class="icon">⚙️</text>
+      <text x="294" y="822" text-anchor="middle" class="box-small">Importer</text>
+      <text x="435" y="800" text-anchor="middle" class="icon">✂️</text>
+      <text x="435" y="822" text-anchor="middle" class="box-small">Chunking</text>
+      <text x="578" y="800" text-anchor="middle" class="icon">🔗</text>
+      <text x="578" y="822" text-anchor="middle" class="box-small">Embedding</text>
+      <text x="720" y="800" text-anchor="middle" class="icon">🗄️</text>
+      <text x="720" y="822" text-anchor="middle" class="box-small">Chroma 저장</text>
+      <text x="92" y="850" class="bullet">• import_workforce_sources.py → index_workforce_chroma.py</text>
+
+      <!-- 7. Ops -->
+      <rect x="55" y="365" width="365" height="285" class="panel" fill="#f6f2ff" stroke="#6248bc"></rect>
+      <text x="238" y="404" text-anchor="middle" class="zone-title" fill="#6248bc">7) 출력 및 운영 영역</text>
+      <rect x="88" y="440" width="300" height="68" class="card" stroke="#6248bc"></rect>
+      <text x="140" y="481" text-anchor="middle" class="icon">💬</text>
+      <text x="252" y="470" text-anchor="middle" class="box-title">최종 응답</text>
+      <text x="252" y="495" text-anchor="middle" class="box-small">외부 실행 없음</text>
+      <line x1="86" y1="535" x2="390" y2="535" stroke="#9b8ae2" stroke-width="1.6" stroke-dasharray="6 6"></line>
+      <rect x="86" y="555" width="88" height="48" class="card" stroke="#6248bc"></rect>
+      <text x="130" y="586" text-anchor="middle" class="box-small">Metrics</text>
+      <rect x="190" y="555" width="88" height="48" class="card" stroke="#6248bc"></rect>
+      <text x="234" y="586" text-anchor="middle" class="box-small">Approval</text>
+      <rect x="294" y="555" width="88" height="48" class="card" stroke="#6248bc"></rect>
+      <text x="338" y="586" text-anchor="middle" class="box-small">Evidence</text>
+      <text x="85" y="625" class="bullet">• evidence_logs: event_type, summary, source_ids</text>
+      <text x="85" y="641" class="bullet">• API 응답도 PII redaction 후 요약만 반환</text>
+
+      <!-- Notes -->
+      <rect x="430" y="500" width="165" height="62" fill="#fff" stroke="#6248bc" stroke-width="1.6" stroke-dasharray="7 6" rx="10"></rect>
+      <text x="512" y="523" text-anchor="middle" class="box-small" fill="#6248bc">EvidenceCapture</text>
+      <text x="512" y="544" text-anchor="middle" class="tiny" fill="#6248bc">intent/tool/rag/risk</text>
+      <text x="512" y="560" text-anchor="middle" class="tiny" fill="#6248bc">approval/final 이벤트</text>
+
+      <rect x="1080" y="710" width="465" height="120" fill="#ffffff" stroke="#c8d0dc" stroke-width="1.5" rx="12"></rect>
+      <text x="1105" y="738" class="note" font-weight="900" fill="#081d3f">Evidence Log 저장 금지</text>
+      <text x="1105" y="765" class="note">• 메시지 전문 / worker_reply 원문 / translated_ko 전문</text>
+      <text x="1105" y="786" class="note">• 여권번호 / 외국인등록번호 / 전화번호 / 주소</text>
+      <text x="1105" y="807" class="note">• handoff 전문 / API key / token / secret</text>
+
+    </svg>
+  </main>
+</body>
+</html>
