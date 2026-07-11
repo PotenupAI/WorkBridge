@@ -2,10 +2,10 @@
   "version": "0.0.1",
   "configurations": [
     {
-      "name": "frontend-proto",
-      "runtimeExecutable": "npx",
-      "runtimeArgs": ["serve", "-s", "C:\\Users\\user\\workspaces\\oegobanjang\\oegobanjang\\frontend-proto", "-l", "3131"],
-      "port": 3131
+      "name": "web",
+      "runtimeExecutable": "C:\\Program Files\\nodejs\\node.exe",
+      "runtimeArgs": ["node_modules/vite/bin/vite.js"],
+      "port": 5173
     }
   ]
 }
